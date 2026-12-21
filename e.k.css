@@ -739,3 +739,124 @@ input {
     transform: none;
   }
 }
+
+/* Language switch to the English site */
+.lang-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--card);
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.lang-link:hover {
+  border-color: rgba(67, 148, 88, 0.45);
+  background-color: var(--secondary);
+}
+
+.lang-link:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-shadow);
+}
+
+/* Keep the header usable on narrower screens now that the ENG link is there */
+.brand {
+  flex-shrink: 0;
+}
+
+/* Hide the "N. päev ·" prefixes a little earlier so the nav fits next to ENG */
+@media (max-width: 859px) {
+  .day-nav__prefix {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .header__inner {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 64px;
+    padding-block: 8px;
+    row-gap: 6px;
+    column-gap: 12px;
+  }
+
+  .header__nav-wrap {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 4px;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .header__inner {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    grid-template-areas:
+      "brand brand brand lang"
+      "days train tip progress";
+    justify-content: space-between;
+    align-items: center;
+    row-gap: 6px;
+    column-gap: 4px;
+  }
+
+  .brand {
+    grid-area: brand;
+    justify-self: start;
+  }
+
+  .header__nav-wrap {
+    display: contents;
+  }
+
+  .day-nav {
+    grid-area: days;
+    justify-self: start;
+  }
+
+  .train-btn {
+    grid-area: train;
+  }
+
+  .tip-btn {
+    grid-area: tip;
+  }
+
+  .progress-btn {
+    grid-area: progress;
+  }
+
+  .lang-link {
+    grid-area: lang;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 639px) {
+  .train-btn,
+  .tip-btn {
+    padding: 0 9px;
+  }
+
+  .train-btn span,
+  .tip-btn > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
