@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0faf0">
+  <meta name="description" content="Väike päevane harjutus rahutule meelele: üks nõuanne korraga 3-2-1-reseti tööriistakomplektist. Iga päev uus nõuanne, midagi ei salvestata.">
+  <title>Päevanipp · 3-2-1-reset</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23137738'/%3E%3Crect x='4' y='18' width='24' height='10' rx='5' fill='%2364a737'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap">
+  <link rel="stylesheet" href="e.k.css">
+  <link rel="stylesheet" href="progress.css">
+  <link rel="stylesheet" href="tip.css">
+  <script src="tip.js" defer></script>
+</head>
+<body id="top">
+
+  <a class="skip-link" href="#main">Sisu juurde</a>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="3-2-1-reset, tagasi avalehele">
+        <span class="brand__mark" aria-hidden="true">
+          <span class="brand__bar"></span>
+        </span>
+        <span class="brand__name">3-2-1-reset</span>
+      </a>
+
+      <div class="header__nav-wrap">
+        <nav class="day-nav" aria-label="Programmi päevad">
+          <a class="day-nav__link" href="day-1.html">
+            <span class="day-nav__dot" aria-hidden="true"></span>
+            <span class="day-nav__prefix">1. päev · </span>Haruta
+          </a>
+          <a class="day-nav__link" href="day-2.html">
+            <span class="day-nav__dot" aria-hidden="true"></span>
+            <span class="day-nav__prefix">2. päev · </span>Keskendu
+          </a>
+          <a class="day-nav__link" href="day-3.html">
+            <span class="day-nav__dot" aria-hidden="true"></span>
+            <span class="day-nav__prefix">3. päev · </span>Tõsta
+          </a>
+        </nav>
+
+        <a class="train-btn" href="treeni.html" aria-label="Treeneri mängud ja väljakutsed">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/>
+            <path d="m2.5 21.5 1.4-1.4"/>
+            <path d="m20.1 3.9 1.4-1.4"/>
+            <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/>
+            <path d="m9.6 14.4 4.8-4.8"/>
+          </svg>
+          <span>Treeni</span>
+        </a>
+
+        <a class="tip-btn" href="tip.html" aria-current="page">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5a6 6 0 0 0-12 0c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5"/>
+            <path d="M9 18h6"/>
+            <path d="M10 22h4"/>
+          </svg>
+          <span>Päevanipp<span class="tip-btn__suffix"></span></span>
+        </a>
+
+        <a class="progress-btn" href="progress.html">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>
+          </svg>
+          <span>Edenemine</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="tip-hero" aria-labelledby="tip-page-title">
+      <p class="tip-hero__kicker">Päevanipp</p>
+      <h1 id="tip-page-title">Üks väike asi tänaseks</h1>
+      <p class="tip-hero__intro">Iga päev uus harjutus samast tööriistakomplektist nagu kolm päeva. Tule homme tagasi ja see on muutunud. Kontot pole, sind ei jälgita ja midagi ei salvestata sinu seadmesse.</p>
+    </section>
+
+    <section class="tip-panel" aria-labelledby="tip-title" id="tip-live" aria-live="polite">
+      <div class="tip-card">
+        <p class="tip-card__meta">
+          <span class="tip-card__tag" id="tip-tag">Hinga</span>
+          <time class="tip-card__date" id="tip-date">Täna</time>
+        </p>
+
+        <h2 class="tip-card__title" id="tip-title">Neli ringi karbihingamist</h2>
+
+        <p class="tip-card__body" id="tip-body">Sisse neljaks loendiks, hoia neli, välja neljaks, hoia neli. Neli ringi on tavaliselt piisav, et häirelt teravust maha võtta, enne kui sellest saab lugu.</p>
+
+        <p class="tip-card__action">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21.801 10A10 10 0 1 1 17 3.335"/>
+            <path d="m9 11 3 3L22 4"/>
+          </svg>
+          <span><strong>Proovi seda:</strong> <span id="tip-action">Tee üks ring praegu, enne kui loed edasi.</span></span>
+        </p>
+      </div>
+
+      <div class="tip-controls">
+        <button class="button button--primary" type="button" id="tip-next">
+          Veel üks nõuanne
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/>
+            <path d="m12 5 7 7-7 7"/>
+          </svg>
+        </button>
+        <button class="tip-ghost" type="button" id="tip-reset" hidden>Tagasi tänase nõuande juurde</button>
+        <p class="tip-controls__status" id="tip-position">Tänane nõuanne</p>
+      </div>
+    </section>
+
+    <p class="tip-footnote" id="tip-footnote">Nõuanded vahelduvad 31-päevases tsüklis, arvestatuna sinu seadme kuupäevast. Midagi ei saadeta kuhugi ja midagi ei salvestata — laadi leht uuesti ja oled tagasi tänase nõuande juures.</p>
+
+    <div class="tip-safety">
+      <div class="safety-note">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="m4.93 4.93 4.24 4.24"/>
+          <path d="m14.83 9.17 4.24-4.24"/>
+          <path d="m14.83 14.83 4.24 4.24"/>
+          <path d="m9.17 14.83-4.24 4.24"/>
+          <circle cx="12" cy="12" r="4"/>
+        </svg>
+        <p>3-2-1-reset pakub eneseabiharjutusi, mitte meditsiinilist nõu ega diagnoosi.
+          Kui sul on raske, räägi palun arsti või terapeudiga. Kui oled kriisis või mõtled
+          endale viga teha, helista kohe hädaabinumbril <strong>112</strong>
+          (väljaspool Eestit kohalikul hädaabinumbril).
+          Emotsionaalset tuge saad Eestis ka numbril <strong>116 123</strong> (iga päev kell 10–24).
+          Rohkem abivõimalusi leiad aadressilt <a href="https://peaasi.ee" target="_blank" rel="noreferrer">peaasi.ee</a>.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="index.html" aria-label="3-2-1-reset, tagasi avalehele">
+          <span class="brand__mark" aria-hidden="true">
+            <span class="brand__bar"></span>
+          </span>
+          <span class="brand__name">3-2-1-reset</span>
+        </a>
+        <p>Kolm päeva. Väikesed harjutused. Rahulikum meel.</p>
+      </div>
+
+      <div class="safety-note">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="m4.93 4.93 4.24 4.24"/>
+          <path d="m14.83 9.17 4.24-4.24"/>
+          <path d="m14.83 14.83 4.24 4.24"/>
+          <path d="m9.17 14.83-4.24 4.24"/>
+          <circle cx="12" cy="12" r="4"/>
+        </svg>
+        <p>3-2-1-reset pakub eneseabiharjutusi, mitte meditsiinilist nõu ega diagnoosi.
+          Kui sul on raske, räägi palun arsti või terapeudiga. Kui oled kriisis või mõtled
+          endale viga teha, helista kohe hädaabinumbril <strong>112</strong>
+          (väljaspool Eestit kohalikul hädaabinumbril).
+          Emotsionaalset tuge saad Eestis ka numbril <strong>116 123</strong> (iga päev kell 10–24).
+          Rohkem abivõimalusi leiad aadressilt <a href="https://peaasi.ee" target="_blank" rel="noreferrer">peaasi.ee</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

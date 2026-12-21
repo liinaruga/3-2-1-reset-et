@@ -1,0 +1,429 @@
+/* =========================================================
+   progress.css — opt-in, device-only progress page
+   Uses the palette and type from reset-3-2-1.css
+   ========================================================= */
+
+.progress-hero {
+  padding-top: 64px;
+  padding-bottom: 36px;
+}
+
+.progress-hero__kicker,
+.progress-card__kicker,
+.progress-day__kicker {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.progress-hero h1 {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 6vw, 60px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.progress-hero__lead {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+
+.progress-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 20px;
+  padding-bottom: 24px;
+}
+
+.progress-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background-color: var(--card);
+  padding: 26px;
+}
+
+.progress-card h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.progress-card > p {
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+
+.progress-status {
+  display: inline-block;
+  margin: 0 0 20px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: var(--muted);
+  color: var(--secondary-foreground);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.progress-status--on {
+  background-color: var(--secondary);
+  color: #003918;
+}
+
+.switch-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--background);
+  cursor: pointer;
+}
+
+.switch-row input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.switch {
+  position: relative;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 25px;
+  border-radius: 999px;
+  background-color: var(--border);
+  transition: background-color 0.2s ease;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow: 0 1px 3px rgba(12, 43, 25, 0.25);
+  transition: transform 0.2s ease;
+}
+
+.switch-row input:checked + .switch {
+  background-color: var(--primary);
+}
+
+.switch-row input:checked + .switch::after {
+  transform: translateX(19px);
+}
+
+.switch-row input:focus-visible + .switch {
+  box-shadow: var(--ring-shadow);
+}
+
+.switch-row__text {
+  display: grid;
+  gap: 3px;
+  line-height: 1.45;
+}
+
+.switch-row__text small {
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.progress-message {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.progress-card--settings .button {
+  margin-top: 18px;
+}
+
+.progress-card--total {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.progress-total {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--primary);
+}
+
+.progress-card__hint {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+
+.progress-bar {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: var(--muted);
+}
+
+.progress-bar > span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.progress-bar--small {
+  height: 7px;
+  margin-bottom: 14px;
+}
+
+.progress-days {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding-bottom: 44px;
+}
+
+.progress-day {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background-color: var(--card);
+  padding: 24px;
+}
+
+.progress-day__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.progress-day h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.progress-day__count {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--secondary-foreground);
+}
+
+.progress-day a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.progress-privacy {
+  max-width: 860px;
+  padding-bottom: 56px;
+}
+
+.progress-privacy h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.progress-privacy ul {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  line-height: 1.8;
+  color: var(--muted-foreground);
+}
+
+.progress-privacy li::marker {
+  color: var(--primary);
+}
+
+.progress-privacy p {
+  margin: 0;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+
+.progress-safety {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+.hero__progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 10px 14px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid rgba(246, 252, 246, 0.35);
+  border-radius: 999px;
+  background-color: rgba(12, 43, 25, 0.45);
+  color: #f6fcf6;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.hero__progress svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  color: #a9e0b5;
+}
+
+.hero__progress a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.progress-optin {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: fit-content;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: rgba(248, 254, 248, 0.75);
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.progress-optin input {
+  margin-top: 3px;
+  accent-color: var(--primary);
+}
+
+.progress-optin small {
+  display: block;
+  color: var(--muted-foreground);
+}
+
+/* ---------- Header button ---------- */
+
+.progress-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--card);
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.progress-btn:hover {
+  border-color: rgba(67, 148, 88, 0.45);
+  background-color: var(--secondary);
+}
+
+.progress-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-shadow);
+}
+
+.progress-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.progress-btn[aria-current="page"] {
+  border-color: var(--primary);
+  background-color: var(--secondary);
+}
+
+@media (max-width: 900px) {
+  .progress-layout,
+  .progress-days {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .progress-hero {
+    padding-top: 44px;
+  }
+
+  .progress-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 639px) {
+  .progress-btn {
+    padding: 0 9px;
+  }
+
+  .progress-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 479px) {
+  .hero__progress {
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .switch::after,
+  .progress-bar > span {
+    transition: none;
+  }
+}

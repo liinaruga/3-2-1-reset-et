@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0faf0">
+  <meta name="description" content="Kiired ajutreeningud uduses peas: mälu, tähelepanu ja keskendumise mängud ning lühikesed väljakutsed, mille saad teha kahe-kolme minutiga.">
+  <title>Treeni aju · 3-2-1-reset</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23137738'/%3E%3Crect x='4' y='18' width='24' height='10' rx='5' fill='%2364a737'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap">
+  <link rel="stylesheet" href="e.k.css">
+  <link rel="stylesheet" href="progress.css">
+  <style>
+    .train-hero{padding:2.5rem 0 1rem;max-width:48rem}
+    .train-hero__kicker{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2f7a45;margin:0 0 .5rem}
+    .train-hero h1{font-family:"Fraunces",Georgia,serif;font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 .75rem;color:#183b22}
+    .train-hero__intro{font-size:1.05rem;line-height:1.7;color:#35503c;margin:0}
+    .filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.25rem 0 1rem}
+    .filter-btn{appearance:none;border:1px solid #cfe3d2;background:#fff;color:#285236;padding:.55rem 1rem;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+    .filter-btn[aria-pressed="true"]{background:#1f6a3a;color:#fff;border-color:#1f6a3a}
+    .filter-btn:focus-visible,.workout-card:focus-visible{outline:3px solid #9fd3ad;outline-offset:2px}
+    .workout-grid{list-style:none;margin:0;padding:0 0 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+    .workout-grid[hidden], .workout-grid li[hidden]{display:none !important}
+    .workout-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;min-height:100%;padding:1.1rem 1.1rem 1rem;border:1px solid #dbe8dc;border-radius:18px;background:#fff;color:inherit;font:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(24,59,34,.04);transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+    .workout-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(24,59,34,.08);border-color:#b9d7bf}
+    .workout-card__meta{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.82rem;color:#4f6a58;margin-bottom:.7rem}
+    .workout-card__kind,.workout-card__time{display:inline-flex;align-items:center;gap:.35rem}
+    .workout-card__kind svg,.workout-card__time svg{width:16px;height:16px;flex:0 0 16px}
+    .workout-card h2{font-size:1.2rem;line-height:1.25;margin:0 0 .5rem;color:#183b22}
+    .workout-card p{margin:0;color:#3f5a47;line-height:1.6}
+    .workout-card__foot{margin-top:auto;padding-top:1rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%}
+    .level-badge{display:inline-block;padding:.25rem .65rem;border-radius:999px;background:#eef7ef;color:#2d6840;font-size:.78rem;font-weight:700}
+    .workout-card__start{color:#1f6a3a;font-weight:700}
+    .train-note{margin:0 0 2rem;padding:1rem 1.1rem;border-radius:14px;background:#f4faf5;border:1px solid #dbeadf;color:#3f5a47;line-height:1.65}
+    .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap;border:0}
+
+    .workout-dialog{border:none;padding:0;background:transparent;width:min(760px,calc(100% - 2rem));max-width:760px;color:inherit}
+    .workout-dialog::backdrop{background:rgba(24,40,30,.45)}
+    .workout-dialog__inner{background:#fff;border:1px solid #dbe8dc;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.18);overflow:hidden}
+    .workout-dialog__head{display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 1.2rem;border-bottom:1px solid #e6efe7;background:#f7fbf7}
+    .workout-dialog__meta{margin:0 0 .35rem;color:#4f6a58;font-size:.85rem;display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+    .workout-dialog__head h2{margin:0;color:#183b22;font-size:1.6rem;line-height:1.2}
+    .workout-dialog__desc{margin:.45rem 0 0;color:#3f5a47;line-height:1.6}
+    .workout-dialog__close{align-self:flex-start;border:1px solid #cfe3d2;background:#fff;color:#285236;padding:.55rem .9rem;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+    .workout-dialog__close:hover{background:#f1f8f2}
+    .workout-dialog__body{padding:1.2rem}
+    .game-shell{display:grid;gap:1rem}
+    .game-bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.92rem;color:#4f6a58;font-weight:600}
+    .game-display{min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;border-radius:16px;background:#f3f8f3;border:1px solid #dbe8dc;font-size:clamp(1.8rem,5vw,3rem);font-weight:700;color:#183b22;letter-spacing:.04em}
+    .game-display--empty{color:#6a8270;font-size:1.4rem}
+    .game-form{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
+    .game-form input,.game-text-input{flex:1 1 180px;min-width:0;padding:.8rem .9rem;border:1px solid #bfd4c3;border-radius:10px;font:inherit;color:#183b22;background:#fff}
+    .btn{appearance:none;border:1px solid #1f6a3a;background:#1f6a3a;color:#fff;padding:.75rem 1rem;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+    .btn:hover{background:#195732}
+    .btn:disabled{opacity:.55;cursor:default}
+    .btn--outline{background:#fff;color:#1f6a3a}
+    .btn--outline:hover{background:#f1f8f2}
+    .game-result,.game-intro,.prompt-shell{display:grid;gap:1rem;justify-items:start}
+    .game-result svg{width:42px;height:42px;color:#2f7a45}
+    .game-result__title{margin:0;font-size:1.35rem;font-weight:700;color:#183b22}
+    .game-result p,.game-intro p,.prompt-shell p{margin:0;color:#3f5a47;line-height:1.7}
+    .game-feedback{margin-left:.6rem;font-weight:700}
+    .game-feedback--right{color:#1f6a3a}
+    .game-feedback--wrong{color:#a2452c}
+    .prompt-list,.prompt-steps{margin:0;padding-left:1.25rem;color:#3f5a47;line-height:1.7;display:grid;gap:.65rem}
+    .prompt-steps{list-style:none;padding-left:0}
+    .prompt-steps label{display:flex;gap:.7rem;align-items:flex-start;cursor:pointer}
+    .prompt-steps input[type="checkbox"]{margin-top:.2rem;width:18px;height:18px;flex:0 0 18px}
+    .prompt-done{margin:0;padding:.85rem 1rem;border-radius:10px;background:#eef7ef;color:#1f6a3a;font-weight:700;display:flex;gap:.5rem;align-items:center}
+    .prompt-done[hidden]{display:none !important}
+    .prompt-done svg{width:18px;height:18px;flex:0 0 18px}
+    .prompt-progress{font-size:.9rem;color:#56705d;font-weight:600}
+    .stroop-word{font-size:clamp(2rem,7vw,3.4rem);font-weight:800;line-height:1.1}
+    .stroop-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.75rem;width:100%}
+    .stroop-option{padding:.9rem 1rem;border-radius:12px;border:2px solid #dbe8dc;background:#fff;font:inherit;font-weight:700;cursor:pointer;color:#183b22}
+    .stroop-option:hover{background:#f7fbf7}
+    .odd-grid{display:grid;gap:.6rem;width:min(360px,100%);margin:0 auto}
+    .odd-cell{aspect-ratio:1;border:1px solid #d8e6da;border-radius:12px;background:#f8fbf8;font-size:clamp(1.4rem,5vw,2rem);cursor:pointer}
+    .odd-cell:hover{background:#eef6ef}
+    .game-stat-row{display:flex;gap:1rem;flex-wrap:wrap;color:#4f6a58;font-weight:600}
+    @media (max-width:640px){
+      .train-hero{padding-top:1.5rem}
+      .workout-card{padding:1rem}
+      .workout-dialog{width:min(760px,calc(100% - 1rem))}
+      .workout-dialog__head{padding:1rem}
+      .workout-dialog__body{padding:1rem}
+      .workout-dialog__head h2{font-size:1.35rem}
+    }
+  </style>
+</head>
+<body id="top">
+
+  <a class="skip-link" href="#main">Sisu juurde</a>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="3-2-1-reset, tagasi avalehele">
+        <span class="brand__mark" aria-hidden="true">
+          <span class="brand__bar"></span>
+        </span>
+        <span class="brand__name">3-2-1-reset</span>
+      </a>
+
+      <div class="header__nav-wrap">
+        <nav class="day-nav" aria-label="Programmi päevad">
+          <a class="day-nav__link" href="day-1.html">
+            <span class="day-nav__dot" aria-hidden="true"></span>
+            <span class="day-nav__prefix">1. päev · </span>Haruta
+          </a>
+          <a class="day-nav__link" href="day-2.html">
+            <span class="day-nav__dot" aria-hidden="true"></span>
+            <span class="day-nav__prefix">2. päev · </span>Keskendu
+          </a>
+          <a class="day-nav__link" href="day-3.html">
+            <span class="day-nav__dot" aria-hidden="true"></span>
+            <span class="day-nav__prefix">3. päev · </span>Tõsta
+          </a>
+        </nav>
+
+        <a class="train-btn" href="treeni.html" aria-current="page" aria-label="Treeni aju kiirete mängude ja väljakutsetega">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/>
+            <path d="m2.5 21.5 1.4-1.4"/>
+            <path d="m20.1 3.9 1.4-1.4"/>
+            <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/>
+            <path d="m9.6 14.4 4.8-4.8"/>
+          </svg>
+          <span>Treeni</span>
+        </a>
+
+        <a class="tip-btn" href="tip.html">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5a6 6 0 0 0-12 0c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5"/>
+            <path d="M9 18h6"/>
+            <path d="M10 22h4"/>
+          </svg>
+          <span>Päevanipp</span>
+        </a>
+
+        <a class="progress-btn" href="progress.html">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>
+          </svg>
+          <span>Edenemine</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="train-hero" aria-labelledby="train-title">
+      <p class="train-hero__kicker">Treeni</p>
+      <h1 id="train-title">Treeni oma aju</h1>
+      <p class="train-hero__intro">Kiired mängud ja väljakutsed, mis aitavad mõtteringist välja tulla ja pakuvad ajule värsket nuputamist. Vali üks, kui pea on udune, või tee sellest igapäevane harjumus.</p>
+    </section>
+
+    <div class="filter-bar" role="group" aria-label="Filtreeri harjutusi">
+      <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Kõik</button>
+      <button class="filter-btn" type="button" data-filter="game" aria-pressed="false">Mängud</button>
+      <button class="filter-btn" type="button" data-filter="prompt" aria-pressed="false">Väljakutsed</button>
+    </div>
+    <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
+
+    <ul class="workout-grid" id="workout-grid">
+
+      <li data-kind="game">
+        <button class="workout-card" type="button" data-exercise="memory" data-kind="game">
+          <span class="workout-card__meta">
+            <span class="workout-card__kind">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="6" x2="10" y1="11" y2="11"/>
+                <line x1="8" x2="8" y1="9" y2="13"/>
+                <line x1="15" x2="15.01" y1="12" y2="12"/>
+                <line x1="18" x2="18.01" y1="10" y2="10"/>
+                <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
+              </svg>
+              Mäng
+            </span>
+            <span class="workout-card__time">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+              3 min
+            </span>
+          </span>
+          <h2>Numbrijada</h2>
+          <p>Ekraanil vilksatab lühike numbrijada. Jäta see meelde ja trüki siis sisse. Iga vooruga lisandub üks number.</p>
+          <span class="workout-card__foot">
+            <span class="level-badge">Kerge</span>
+            <span class="workout-card__start">Alusta →</span>
+          </span>
+        </button>
+      </li>
+
+      <li data-kind="game">
+        <button class="workout-card" type="button" data-exercise="math" data-kind="game">
+          <span class="workout-card__meta">
+            <span class="workout-card__kind">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="6" x2="10" y1="11" y2="11"/>
+                <line x1="8" x2="8" y1="9" y2="13"/>
+                <line x1="15" x2="15.01" y1="12" y2="12"/>
+                <line x1="18" x2="18.01" y1="10" y2="10"/>
+                <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
+              </svg>
+              Mäng
+            </span>
+            <span class="workout-card__time">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+              2 min
+            </span>
+          </span>
+          <h2>Peastarvutamise kiirvoor</h2>
+          <p>Lahenda 60 sekundiga nii palju lühikesi arvutusülesandeid, kui jõuad. Kiirusest olulisem on keskendumist hoida.</p>
+          <span class="workout-card__foot">
+            <span class="level-badge">Kerge</span>
+            <span class="workout-card__start">Alusta →</span>
+          </span>
+        </button>
+      </li>
+
+      <li data-kind="game">
+        <button class="workout-card" type="button" data-exercise="stroop" data-kind="game">
+          <span class="workout-card__meta">
+            <span class="workout-card__kind">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="6" x2="10" y1="11" y2="11"/>
+                <line x1="8" x2="8" y1="9" y2="13"/>
+                <line x1="15" x2="15.01" y1="12" y2="12"/>
+                <line x1="18" x2="18.01" y1="10" y2="10"/>
+                <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
+              </svg>
+              Mäng
+            </span>
+            <span class="workout-card__time">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+              2 min
+            </span>
+          </span>
+          <h2>Värvisegadus</h2>
+          <p>Puuduta värvi, millega sõna on kirjutatud, mitte seda, mida sõna ütleb. See harjutab tähelepanu teadlikult suunama.</p>
+          <span class="workout-card__foot">
+            <span class="level-badge">Keskmine</span>
+            <span class="workout-card__start">Alusta →</span>
+          </span>
+        </button>
+      </li>
+
+      <li data-kind="game">
+        <button class="workout-card" type="button" data-exercise="oddone" data-kind="game">
+          <span class="workout-card__meta">
+            <span class="workout-card__kind">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="6" x2="10" y1="11" y2="11"/>
+                <line x1="8" x2="8" y1="9" y2="13"/>
+                <line x1="15" x2="15.01" y1="12" y2="12"/>
+                <line x1="18" x2="18.01" y1="10" y2="10"/>
+                <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
+              </svg>
+              Mäng
+            </span>
+            <span class="workout-card__time">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+              2 min
+            </span>
+          </span>
+          <h2>Mis ei sobi?</h2>
+          <p>Üks sümbol ruudustikus on teistest erinev. Leia see nii kiiresti kui suudad, voor vooru järel.</p>
+          <span class="workout-card__foot">
+            <span class="level-badge">Kerge</span>
+            <span class="workout-card__start">Alusta →</span>
+          </span>
+        </button>
+      </li>
+
+      <li data-kind="prompt">
+        <button class="workout-card" type="button" data-exercise="alphabet" data-kind="prompt">
+          <span class="workout-card__meta">
+            <span class="workout-card__kind">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/>
+                <path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/>
+              </svg>
+              Väljakutse
+            </span>
+            <span class="workout-card__time">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+              3 min
+            </span>
+          </span>
+          <h2>Loomade tähestik</h2>
+          <p>Kerge soojendus, mis juhib tähelepanu ringlevatelt mõtetelt eemale. Nimeta iga tähe juurde üks loom.</p>
+          <span class="workout-card__foot">
+            <span class="level-badge">Kerge</span>
+            <span class="workout-card__start">Alusta →</span>
+          </span>
+        </button>
+      </li>
+
+      <li data-kind="prompt">
+        <button class="workout-card" type="button" data-exercise="sevens" data-kind="prompt">
+          <span class="workout-card__meta">
+            <span class="workout-card__kind">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/>
+                <path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/>
+              </svg>
+              Väljakutse
+            </span>
+            <span class="workout-card__time">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+              2 min
+            </span>
+          </span>
+          <h2>Loenda tagurpidi seitsme kaupa</h2>
+          <p>Klassikaline keskendumisharjutus. Piisavalt raske, et muremõtted välja tõrjuda, samas piisavalt lühike, et lõpuni teha.</p>
+          <span class="workout-card__foot">
+            <span class="level-badge">Keskmine</span>
+            <span class="workout-card__start">Alusta →</span>
+          </span>
+        </button>
+      </li>
+
+      <li data-kind="prompt">
+        <button class="workout-card" type="button" data-exercise="colour-hunt" data-kind="prompt">
+          <span class="workout-card__meta">
+            <span class="workout-card__kind">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/>
+                <path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/>
+              </svg>
+              Väljakutse
+            </span>
+            <span class="workout-card__time">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+              3 min
+            </span>
+          </span>
+          <h2>Värvijaht</h2>
+          <p>Ärata korraga nii oma meeled kui ka tähelepanu. Leia enda ümbert kindla värviga asju.</p>
+          <span class="workout-card__foot">
+            <span class="level-badge">Kerge</span>
+            <span class="workout-card__start">Alusta →</span>
+          </span>
+        </button>
+      </li>
+
+      <li data-kind="prompt">
+        <button class="workout-card" type="button" data-exercise="non-dominant" data-kind="prompt">
+          <span class="workout-card__meta">
+            <span class="workout-card__kind">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/>
+                <path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/>
+              </svg>
+              Väljakutse
+            </span>
+            <span class="workout-card__time">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+              3 min
+            </span>
+          </span>
+          <h2>Teine käsi</h2>
+          <p>Tehes asju mitte domineeriva käega, paned aju harjumuslikust rajast välja ja kasvatad tähelepanelikkust.</p>
+          <span class="workout-card__foot">
+            <span class="level-badge">Keskmine</span>
+            <span class="workout-card__start">Alusta →</span>
+          </span>
+        </button>
+      </li>
+
+    </ul>
+
+    <p class="train-note"><strong>Märkus:</strong> Need on kiired keskendumisharjutused, mitte meditsiiniline ravi. Kui tunned, et vaimne koormus on liiga suur või püsib kaua, tasub abi otsida.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="index.html" aria-label="3-2-1-reset, tagasi avalehele">
+          <span class="brand__mark" aria-hidden="true">
+            <span class="brand__bar"></span>
+          </span>
+          <span class="brand__name">3-2-1-reset</span>
+        </a>
+        <p>Kolm päeva. Väikesed harjumused. Selgem pea.</p>
+      </div>
+
+      <div class="safety-note">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="m4.93 4.93 4.24 4.24"/>
+          <path d="m14.83 9.17 4.24-4.24"/>
+          <path d="m14.83 14.83 4.24 4.24"/>
+          <path d="m9.17 14.83-4.24 4.24"/>
+          <circle cx="12" cy="12" r="4"/>
+        </svg>
+        <p>3-2-1-reset pakub eneseabiharjutusi, mitte meditsiinilist nõu ega diagnoosi. Kui sul on raske, räägi palun arsti või terapeudiga. Kui oled kriisis või mõtled endale viga teha, helista kohe hädaabinumbril <strong>112</strong> (väljaspool Eestit kohalikul hädaabinumbril). Emotsionaalset tuge saad Eestis ka numbril <strong>116 123</strong> (iga päev kell 10–24). Rohkem abivõimalusi leiad aadressilt <a href="https://peaasi.ee" target="_blank" rel="noreferrer">peaasi.ee</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="workout-dialog" id="workout-dialog" aria-labelledby="workout-dialog-title">
+    <div class="workout-dialog__inner">
+      <div class="workout-dialog__head">
+        <div class="workout-dialog__head-copy">
+          <p class="workout-dialog__meta" id="workout-dialog-meta"></p>
+          <h2 id="workout-dialog-title"></h2>
+          <p class="workout-dialog__desc" id="workout-dialog-desc"></p>
+        </div>
+        <button type="button" class="workout-dialog__close" id="workout-close" aria-label="Sulge">Sulge</button>
+      </div>
+      <div id="workout-body" class="workout-dialog__body"></div>
+    </div>
+  </dialog>
+
+  <script src="treeni.js" defer></script>
+  <script src="progress.js" defer></script>
+</body>
+</html>
